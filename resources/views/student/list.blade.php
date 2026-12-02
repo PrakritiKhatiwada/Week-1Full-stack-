@@ -2,7 +2,7 @@
 @section('title', 'Students')
 
 @section('content')
-    <a href="/students/create">Create Student</a>
+    <a href="{{ route('students.create') }}">Create Student</a>
     <br><br>
 
     <table>
@@ -19,9 +19,9 @@
                     <td>{{ $student->email }}</td>
                     <td>{{ $student->phone }}</td>
                     <td>
-                        <a href="/students/{{ $student->id }}">View</a>
-                        <a href="/students/{{ $student->id }}/edit">Edit</a>
-                        <form action="/students/{{ $student->id }}" method="POST" style="display:inline"
+                        <a href="{{ route('students.show', $student) }}">View</a>
+                        <a href="{{ route('students.edit', $student) }}">Edit</a>
+                        <form action="{{ route('students.destroy', $student) }}" method="POST" style="display:inline"
                               onsubmit="return confirm('Delete this student?')">
                             @csrf
                             @method('DELETE')
