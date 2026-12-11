@@ -16,10 +16,26 @@
     </style>
 </head>
 <body>
-    <nav>
+   
+<nav>
+    @guest
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+    @endguest
+
+    @auth
         <a href="/students">Students</a>
         <a href="/courses">Courses</a>
-    </nav>
+
+        <span>Welcome, {{ Auth::user()->name }}</span>
+
+        <form action="/logout" method="POST" style="display:inline;">
+            @csrf
+            <button type="submit">Logout</button>
+        </form>
+    @endauth
+</nav>
+
 
     <h1>@yield('title')</h1>
 
