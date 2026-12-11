@@ -11,7 +11,7 @@
     <p><strong>Created:</strong> {{ $student->created_at }}</p>
     <p><strong>Updated:</strong> {{ $student->updated_at }}</p>
 
-    <a href="/students/{{ $student->id }}/edit">Edit Student</a>
+    <a href="{{ route('students.edit', $student) }}">Edit Student</a>
     <br>
-    <a href="/students">Back to Students</a>
+    <a href="{{ route('students.index') }}">Back to Students</a>
 @endsection
