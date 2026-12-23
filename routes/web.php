@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CourseController;
 use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -25,7 +26,8 @@ Route::middleware('auth')->group(function () {
     // Logout
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    // Students (shared by all users)
+    // Students (/students/data must come BEFORE the resource route)
+    Route::get('/students/data', [StudentController::class, 'data'])->name('students.data');
     Route::resource('students', StudentController::class);
 
     // Courses
@@ -38,6 +40,9 @@ Route::middleware('auth')->group(function () {
 
         return view('course.list', ['courses' => $courses]);
     })->name('courses.index');
+
+    // /courses/search must come BEFORE /courses/{id}
+    Route::get('/courses/search', [CourseController::class, 'search'])->name('courses.search');
 
     Route::get('/courses/create', function () {
         return view('course.create');
