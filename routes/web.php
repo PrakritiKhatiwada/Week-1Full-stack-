@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\Rule;
 
 // Home
-Route::get('/', fn () => redirect('/students'));
+Route::get('/', fn () => redirect(url('/students')));
 
 // Guest Routes
 Route::middleware('guest')->group(function () {
@@ -95,7 +95,7 @@ Route::middleware('auth')->group(function () {
 
         $course->update($validated);
 
-        return redirect('/courses/' . $course->id)
+        return redirect(url('/courses/' . $course->id))
             ->with('success', 'Course updated successfully!');
     });
 
@@ -105,7 +105,7 @@ Route::middleware('auth')->group(function () {
 
         $course->delete();
 
-        return redirect('/courses')
+        return redirect(url('/courses'))
             ->with('success', 'Course deleted successfully!');
     });
 });

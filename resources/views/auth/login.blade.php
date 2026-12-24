@@ -5,7 +5,7 @@
     <div class="w-full max-w-md mx-auto mt-8 bg-white border border-gray-200 rounded-lg shadow-sm p-6">
         <p class="mb-6 text-sm text-gray-500">Sign in to manage students and courses.</p>
 
-        <form action="/login" method="POST">
+        <form action="{{ url('/login') }}" method="POST">
             @csrf
 
             <div class="mb-4">
@@ -29,7 +29,7 @@
 
         <p class="mt-4 text-sm text-gray-600">
             Don't have an account?
-            <a href="/register" class="text-blue-600 hover:underline">Register here</a>
+            <a href="{{ url('/register') }}" class="text-blue-600 hover:underline">Register here</a>
         </p>
     </div>
 @endsection

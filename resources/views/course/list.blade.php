@@ -6,7 +6,7 @@
         <div>
             <p class="text-sm text-gray-500">Manage course records and search the catalog.</p>
         </div>
-        <a href="/courses/create" class="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white cursor-pointer hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-auto">Create Course</a>
+        <a href="{{ url('/courses/create') }}" class="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white cursor-pointer hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-auto">Create Course</a>
     </div>
 
     <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
@@ -38,9 +38,9 @@
                             <td class="px-4 py-3">{{ $course->difficulty }}</td>
                             <td class="px-4 py-3">{{ $course->is_active ? 'Yes' : 'No' }}</td>
                             <td class="px-4 py-3 whitespace-nowrap">
-                                <a href="/courses/{{ $course->id }}" class="text-blue-600 hover:underline mr-3">View</a>
-                                <a href="/courses/{{ $course->id }}/edit" class="text-blue-600 hover:underline mr-3">Edit</a>
-                                <form action="/courses/{{ $course->id }}" method="POST" class="inline"
+                                <a href="{{ url('/courses/'.$course->id.'') }}" class="text-blue-600 hover:underline mr-3">View</a>
+                                <a href="{{ url('/courses/'.$course->id.'/edit') }}" class="text-blue-600 hover:underline mr-3">Edit</a>
+                                <form action="{{ url('/courses/'.$course->id.'') }}" method="POST" class="inline"
                                       onsubmit="return confirm('Delete this course?')">
                                     @csrf
                                     @method('DELETE')
@@ -57,6 +57,7 @@
     </div>
 
     <script>
+        const baseUrl = "{{ url('/') }}";
         const searchInput = document.querySelector('#course-search');
         const courseResults = document.querySelector('#course-results');
         const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
@@ -80,9 +81,9 @@
                     <td class="px-4 py-3">${escapeHtml(course.difficulty)}</td>
                     <td class="px-4 py-3">${course.is_active ? 'Yes' : 'No'}</td>
                     <td class="px-4 py-3 whitespace-nowrap">
-                        <a href="/courses/${course.id}" class="text-blue-600 hover:underline mr-3">View</a>
-                        <a href="/courses/${course.id}/edit" class="text-blue-600 hover:underline mr-3">Edit</a>
-                        <form action="/courses/${course.id}" method="POST" class="inline"
+                        <a href="${baseUrl}/courses/${course.id}" class="text-blue-600 hover:underline mr-3">View</a>
+                        <a href="${baseUrl}/courses/${course.id}/edit" class="text-blue-600 hover:underline mr-3">Edit</a>
+                        <form action="${baseUrl}/courses/${course.id}" method="POST" class="inline"
                               onsubmit="return confirm('Delete this course?')">
                             <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
                             <input type="hidden" name="_method" value="DELETE">
@@ -103,7 +104,7 @@
             const params = new URLSearchParams({ search: search });
 
             try {
-                const response = await fetch('/courses/search?' + params.toString(), {
+                const response = await fetch(baseUrl + '/courses/search?' + params.toString(), {
                     headers: { 'Accept': 'application/json' },
                     signal: courseAbortController.signal
                 });

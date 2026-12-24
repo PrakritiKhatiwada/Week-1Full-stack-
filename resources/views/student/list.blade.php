@@ -40,6 +40,7 @@
     </div>
 
     <script>
+        const baseUrl = "{{ url('/') }}";
         const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
 
         let currentStudentPage = 1;
@@ -60,8 +61,8 @@
             }
 
             return students.map(student => {
-                const showUrl = `/students/${student.id}`;
-                const editUrl = `/students/${student.id}/edit`;
+                const showUrl = `${baseUrl}/students/${student.id}`;
+                const editUrl = `${baseUrl}/students/${student.id}/edit`;
                 return `
                     <tr class="border-b border-gray-100 hover:bg-gray-50">
                         <td class="px-4 py-3">${escapeHtml(student.id)}</td>
@@ -71,7 +72,7 @@
                         <td class="px-4 py-3 whitespace-nowrap">
                             <a href="${showUrl}" class="text-blue-600 hover:underline mr-3">View</a>
                             <a href="${editUrl}" class="text-blue-600 hover:underline mr-3">Edit</a>
-                            <form action="/students/${student.id}" method="POST" class="inline" onsubmit="return confirm('Delete this student?')">
+                            <form action="${baseUrl}/students/${student.id}" method="POST" class="inline" onsubmit="return confirm('Delete this student?')">
                                 <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
                                 <input type="hidden" name="_method" value="DELETE">
                                 <button type="submit" class="inline-flex items-center justify-center rounded-md bg-red-600 px-3 py-1.5 text-sm font-medium text-white cursor-pointer hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500">Delete</button>
@@ -107,7 +108,7 @@
             const params = new URLSearchParams({ search: search, page: String(page) });
 
             try {
-                const response = await fetch('/students/data?' + params.toString(), {
+                const response = await fetch(baseUrl + '/students/data?' + params.toString(), {
                     headers: { 'Accept': 'application/json' },
                     signal: studentController.signal
                 });

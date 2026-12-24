@@ -43,9 +43,9 @@
         </dl>
 
         <div class="mt-6 flex flex-col gap-2 sm:flex-row">
-            <a href="/courses" class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-auto">Back</a>
-            <a href="/courses/{{ $course->id }}/edit" class="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white cursor-pointer hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-auto">Edit Course</a>
-            <form action="/courses/{{ $course->id }}" method="POST" class="inline" onsubmit="return confirm('Delete this course?')">
+            <a href="{{ url('/courses') }}" class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-auto">Back</a>
+            <a href="{{ url('/courses/'.$course->id.'/edit') }}" class="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white cursor-pointer hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-auto">Edit Course</a>
+            <form action="{{ url('/courses/'.$course->id.'') }}" method="POST" class="inline" onsubmit="return confirm('Delete this course?')">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="inline-flex items-center justify-center rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white cursor-pointer hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 w-full sm:w-auto">Delete</button>
